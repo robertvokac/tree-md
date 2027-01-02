@@ -164,12 +164,12 @@ GET /search?q=water tag:cooking
 
 ## For the code of Tree MD
 
-- `api::answer(vault, request, access)` in `src/core/Api.hpp` does a request and gives the answer. It is a plain call in the same thread, throws nothing, and needs no window; the
+- `api::answer(vault, request, access)` in `modules/core/src/Api.hpp` does a request and gives the answer. It is a plain call in the same thread, throws nothing, and needs no window; the
   tests in `tests/ApiTests.cpp` use it so.
 - `access` is `Read` for one that may only look. Every request that would change something is then answered with `403`. `api::isChange(request)` tells the two kinds apart.
 - `MainWindow::request(request, access)` is to be used in its place while a window is open. It takes care of what is being typed, as described above, and shows what has changed.
-- `src/core/AiTalk.hpp` is the conversation with Claude; `ai::Talk` gets a function that does its requests, and `ai::apply()` another one for the proposals.
-- `src/core/ApiScript.hpp` reads and writes requests as a text and does several of them.
+- `modules/core/src/ai/AiTalk.hpp` is the conversation with Claude; `ai::Talk` gets a function that does its requests, and `ai::apply()` another one for the proposals.
+- `modules/core/src/ApiScript.hpp` reads and writes requests as a text and does several of them.
 
 ## What is not possible
 
