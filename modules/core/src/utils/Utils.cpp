@@ -10,8 +10,7 @@
 namespace treemd::core::utils
 {
     const char* appVersion() { return TREEMD_VERSION; }
-    using namespace treemd::core::utils;
-
+    
     namespace
     {
         /// Reads the code point at @p at and moves @p at behind it. A broken sequence gives its first byte.
